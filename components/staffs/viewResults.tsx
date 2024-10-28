@@ -45,9 +45,9 @@ const ViewResult = ({className,course,semId,refresh}:{className?:string,course:s
 
     
     return(
-        <div className={cn(className,' relative  bg-white rounded-xl shadow-xl ')}>
+        <div className={cn(className,' relative border-2 border-tone6  bg-white rounded-xl shadow-xl ')}>
                 <ScrollArea className={cn('w-fit relative bg-white rounded-xl ')}> 
-                    <p className='text-center font-semibold uppercase  py-6'>{course?.replace('-',' ')}</p>
+                    <p className='text-center font-semibold uppercase  py-3'>{course?.replace('-',' ')}</p>
                     <Table className=' mx-auto'>
                         <TableCaption >{results.length} results</TableCaption>
                         <TableHeader >
@@ -60,7 +60,7 @@ const ViewResult = ({className,course,semId,refresh}:{className?:string,course:s
                         </TableHeader>
                         <TableBody>
                             {results && results?.map((data:any, index:number) => (
-                                <TableRow className={cn(index%2===1&&'bg-blue-50 hover:bg-blue-50')} key={index}>
+                                <TableRow className={cn(index%2===1&&'bg-sky-50 hover:bg-sky-50')} key={index}>
 
                                     <TableCell className='text-center'>{index+1}</TableCell>
                                     <TableCell className='text-center'>{data?.studentCourseReg?.matric_number}</TableCell>

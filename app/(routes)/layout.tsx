@@ -8,25 +8,25 @@ import Image from 'next/image'
 import React from 'react'
 
 
-const aleo = Fira_Sans({
-    subsets:["latin"],
-    weight:['400','700','900']
-})
+// const aleo = Fira_Sans({
+//     subsets:["latin"],
+//     weight:['400','700','900']
+// })
 
 
 const layout = async({children}:{children:React.ReactNode}) => {
     const role = await serverRole()
   return (
     <div className=' '>
-        <div className={cn('flex min-h-screen    ',aleo.className)}>
-            <div className='bg-tone6  pb-8 z-[100] fixed left-0 text-white w-[300px] h-screen '>
+        <div className={cn('flex min-h-screen    ')}>
+            <div className='bg-tone6  pb-8 z-[50] fixed left-0 text-white w-[300px] h-screen '>
                 <ScrollArea>
                     
                     <div className='flex items-center font-semibold gap-2 py-4 px-7'>
                         <Image src={'/lautech.png'} alt='logo' width={50} height={50}/>
                         <p className={cn(' text-tone7')}>RESULT MANAGEMENT SYSTEM</p>
                     </div>
-                    <div className='z-[100] '>
+                    <div className=''>
                         <SideBar user={role as string}/>
                     </div>
                 </ScrollArea>

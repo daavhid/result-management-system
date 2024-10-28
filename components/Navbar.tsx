@@ -21,21 +21,21 @@ import Nav from './nav';
 
 
 
-const outlook = Outfit({
-    subsets:['latin']
-})
+// const outlook = Outfit({
+//     subsets:['latin']
+// })
 
-const aleo = Fira_Sans({
-    subsets:["latin"],
-    weight:['400','700','900']
-})
+// const aleo = Fira_Sans({
+//     subsets:["latin"],
+//     weight:['400','700','900']
+// })
 
 
 const Navbar = async () => {
     
     const user = await CurrentUser()
   return (
-    <div className={cn('shadow-xl py-3 bg-[#CAAD71] px-2 z-[50]  left-[300px] w-full  fixed  items-center text-white',aleo.className)}>
+    <div className={cn('shadow-xl py-3 bg-[#CAAD71] px-2 z-[40]  right-0 w-full  fixed  items-center text-white')}>
         <Nav user={user}/>
     </div>
   )

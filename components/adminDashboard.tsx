@@ -14,12 +14,17 @@ const data = [
     {
         icon:PiNotepadFill,
         text:'Courses',
-        path:'add-courses'
+        path:'manage-courses'
     },
     {
         icon:PiStudentBold,
         text:'Students',
-        path:'add-students'
+        path:'manage-students'
+    },
+    {
+        icon:FaPeopleLine,
+        text:'Staffs',
+        path:'manage-staffs'
     },
     {
         icon:PiBuildings ,
@@ -30,11 +35,6 @@ const data = [
         icon:TbBuildingCommunity,
         text:'Faculty',
         path:'add-faculties'
-    },
-    {
-        icon:FaPeopleLine,
-        text:'Staffs',
-        path:'add-staffs'
     },
     {
         icon:PiNotepadFill,

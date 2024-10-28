@@ -17,23 +17,31 @@ import { cn } from '@/lib/utils';
 
 const AdminData=[
     {
-        data:['/add-courses','/manage-courses']
+        data:['/manage-courses'],
+        text:['courses']
     },
     {
-        data:['/add-students','/manage-students']
+        data:['/manage-students'],
+        text:['students']
     },
     {
-        data:['/add-staffs','/manage-staffs','/assign-staffs','/manage-assign-staffs']
+        data:['/manage-staffs','/assigned-staffs'],
+        text:["staffs","assigned staffs"]
     },
     {
         data:['/add-sessions','/add-semesters','/manage-sessions','/manage-semesters']
     },
 ]
+interface Idata{
+    data:string[],
+    text?:string[]
+}
 
 
 
 const AdminSideBar = ({selected,setSelected}:{selected:string,setSelected:any}) => {
-    const [data,setData] = useState<any[]>([])
+    const [data,setData] = useState<string[]>([])
+    const [text,setText] = useState<string[]>([])
     const page = usePathname()
     useEffect(()=>{
         if(page==='/dashboard'){
@@ -41,9 +49,10 @@ const AdminSideBar = ({selected,setSelected}:{selected:string,setSelected:any}) 
             setData([])
             
         }
-        if(page==='/preview-result'){
+        if(page==='/preview-results'){
             setSelected(page)
-            setData(['/preview-result'])
+            setData(['/preview-results'])
+            setText(['preview Results'])
             
         }
         for(let sidedata of AdminData){
@@ -51,6 +60,7 @@ const AdminSideBar = ({selected,setSelected}:{selected:string,setSelected:any}) 
             if(sidedata.data.includes(page)){
                 console.log('this is true ', sidedata.data)
                 setData(sidedata.data)
+                setText(sidedata.text)
                 setSelected(page)
         
             }
@@ -71,24 +81,24 @@ const AdminSideBar = ({selected,setSelected}:{selected:string,setSelected:any}) 
                     setSelected('/dashboard')
 
                 }} href={`/dashboard`} className={cn('flex   relative   hover:bg-tone7 items-center p-3 rounded-md font-light gap-4 z-30',selected==='/dashboard'?'bg-tone7 after:absolute after:w-3 after:h-full after:-z-10 after:bg-tone7 after:rounded-r-lg after:rounded-l-none  after:-left-6':'bg-transparent')}> 
-                <HiHome/>
+                <HiHome size={25}/>
                     <span>Home</span>
                 </Link>
                 {data?.map((pathName,index)=>(
                     <Link  key={index} href={`${pathName}`} className={cn('flex relative  hover:bg-tone7  items-center p-3 rounded-md font-light gap-4 z-30',selected===pathName?'bg-tone7  after:absolute after:w-3 after:h-full after:z-[560] after:bg-tone7 after:rounded-r-lg after:rounded-l-none  after:-left-6':'bg-transparent')}> 
-                        <IoPersonCircle/>
-                        <span className='capitalize'>{pathName.slice(1,).replaceAll('-',' ')}</span>
+                        <IoPersonCircle size={25}/>
+                        <span className='capitalize'>{text[index]?.replaceAll('-',' ')}</span>
                     </Link>
                 ))}
                 <Link href={`/dashboard`} className='flex relative hover:bg-tone7 items-center rounded-md p-3 font-light gap-4  z-30'> 
-                <IoPersonCircle/>
+                <IoPersonCircle size={25}/>
                     <span>Profile</span>
                 </Link>
                 
-                <Button onClick={()=>{
+                <Button  onClick={()=>{
                     click()
-                }} className='flex hover:bg-tone7 w-full bg-transparent justify-start items-center  font-light py-6 gap-4 mb-4 z-30'> 
-                    <MdExitToApp/>
+                }} className='flex hover:bg-tone7 text-base w-full bg-transparent justify-start items-center  py-6 px-3 gap-4 mb-4 z-30'> 
+                    <MdExitToApp size={25}/>
                     <span>Logout</span>
                 </Button>
             </div>

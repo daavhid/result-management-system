@@ -85,7 +85,8 @@ const config = {
       }
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tw-elements/plugin.cjs"),require("tailwindcss-animate")],
+//   darkMode: "class"
 } satisfies Config
 
 export default config

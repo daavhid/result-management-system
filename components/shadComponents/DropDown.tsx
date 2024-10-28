@@ -8,6 +8,7 @@ import {
   } from "@/components/ui/select"
 import React from 'react'
 import { FormControl } from "../ui/form"
+import { ScrollArea } from "../ui/scroll-area"
 
 
 
@@ -16,10 +17,12 @@ const DropDown = ({properties}:{properties:any[]}) => {
   
   return (
             <SelectContent onCloseAutoFocus={(e)=>e.preventDefault()}>
-                {properties?.map((property,index) => (
+                <ScrollArea className="h-24">   
+                    {properties?.map((property,index) => (
 
-                <SelectItem  key={index} value={property?.value||property?.semesterCode}>{property?.value?.toUpperCase()|| property?.semesterCode}</SelectItem>
-                ))}
+                    <SelectItem className="uppercase"  key={index} value={property?.value||property?.semesterCode}>{property?.value?.replaceAll('-',' ').toUpperCase()|| property?.semesterCode?.replaceAll('-',' ')}</SelectItem>
+                    ))}
+                </ScrollArea>
             </SelectContent>
   )
 }

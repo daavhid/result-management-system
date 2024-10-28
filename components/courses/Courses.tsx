@@ -75,7 +75,7 @@ const Courses = () => {
 
   return (
     <div className=' border border-tone6 m-8 mt-0 bg-white rounded-xl'>
-        <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Add Courses </p>
+        {/* <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Add Courses </p> */}
         <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} 
     
@@ -86,10 +86,10 @@ const Courses = () => {
                     defaultValue=''
                     render={({field})=>(
                         <FormItem>
-                            <FormLabel>Departments</FormLabel>
+                            <FormLabel>Prefix</FormLabel>
                             <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value} >
                                 <FormControl>
-                                    <SelectTrigger className='bg-[#D9D9D9]/10 ring-1 ring-tone7 text-muted-foreground'>
+                                    <SelectTrigger className='bg-[#D9D9D9]/10 ring-1 ring-tone6 text-muted-foreground'>
                                         <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select department code" className='bg-black'/>
                                     </SelectTrigger>
                                 </FormControl>
@@ -112,7 +112,7 @@ const Courses = () => {
                         <FormItem>
                             <FormLabel>Code</FormLabel>
                             <FormControl >
-                                <Input  className='w-full border-none ring-1 ring-tone7 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 bg-[#D9D9D9]/10' placeholder='Enter code' type='number'  {...field}  />
+                                <Input  className='w-full border-none ring-1 ring-tone6 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 bg-[#D9D9D9]/10' placeholder='Enter code' type='number'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -124,7 +124,7 @@ const Courses = () => {
                         <FormItem>
                             <FormLabel>Title</FormLabel>
                             <FormControl >
-                                <Input  className='w-full border-none ring-1 ring-tone7 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 bg-[#D9D9D9]/10' placeholder='introduction to code'  {...field}  />
+                                <Input  className='w-full border-none ring-1 ring-tone6 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 bg-[#D9D9D9]/10' placeholder='introduction to code'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>

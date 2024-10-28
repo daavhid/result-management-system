@@ -93,7 +93,7 @@ const Staff = () => {
 
   return (
     <div className=' border border-tone6 m-8 mt-0 bg-white rounded-xl '>
-        <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Add Staff </p>
+        {/* <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Add Staff </p> */}
         <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} 
     
@@ -106,11 +106,11 @@ const Staff = () => {
                             <FormLabel>Title</FormLabel>
                             <Select onValueChange={field.onChange}  defaultValue={field.value}>
                                 <FormControl>
-                                    <SelectTrigger className='w-full bg-[#D9D9D9]/10  ring-tone7  border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1'>
-                                        <SelectValue className='border-none ring-0 outline-none focus:ring-0 focus-visible:ring-offset-3 focus-visible:ring-1' onClick={(e)=>{console.log(e)}} placeholder="---choose Title---" />
+                                    <SelectTrigger className='w-full bg-[#D9D9D9]/10  ring-tone6  ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1'>
+                                        <SelectValue className='border-none ring-0 outline-none focus:ring-0 focus-visible:ring-offset-3 focus-visible:ring-1' onClick={(e)=>{console.log(e)}} placeholder="choose title" />
                                     </SelectTrigger>
                                 </FormControl>
-                                <SelectContent >
+                                <SelectContent onCloseAutoFocus={(e)=>e.preventDefault()}>
                                     {titles.map(title => (
                                         <div key={title}>
                                             <SelectItem    value={title}>{title}</SelectItem>
@@ -130,7 +130,7 @@ const Staff = () => {
                         <FormItem>
                             <FormLabel>First Name</FormLabel>
                             <FormControl >
-                                <Input className='w-full bg-[#D9D9D9]/10  ring-tone7  border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 '  placeholder='Enter First Name'  {...field}  />
+                                <Input className='w-full bg-[#D9D9D9]/10  ring-tone6  ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 '  placeholder='Enter First Name'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -143,7 +143,7 @@ const Staff = () => {
                         <FormItem>
                             <FormLabel>Last Name</FormLabel>
                             <FormControl >
-                                <Input className='w-full bg-[#D9D9D9]/10  ring-tone7  border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter Last Name'  {...field}  />
+                                <Input className='w-full bg-[#D9D9D9]/10  ring-tone6  ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter Last Name'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -156,7 +156,7 @@ const Staff = () => {
                         <FormItem>
                             <FormLabel>Email Address</FormLabel>
                             <FormControl >
-                                <Input  className='w-full bg-[#D9D9D9]/10  ring-tone7  border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' type='email' placeholder='Enter Email'  {...field}  />
+                                <Input  className='w-full bg-[#D9D9D9]/10  ring-tone6   ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' type='email' placeholder='Enter Email'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -169,14 +169,14 @@ const Staff = () => {
                     render={({field})=>(
                         <FormItem>
                             <FormLabel className='block my-1'>Department</FormLabel>
-                            <Popover>
+                            <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
                                     <FormControl>
                                         <Button
                                         variant="outline"
                                         role="combobox"
                                         aria-expanded={open}
-                                        className="w-[200px] bg-[#D9D9D9]/10  ring-tone7  justify-between"
+                                        className="w-[200px] bg-[#D9D9D9]/10  ring-tone6   justify-between"
                                         >
                                         {field.value
                                             ? departments.find((department) => department.departmentCode === field.value)?.departmentCode.toUpperCase()
@@ -203,7 +203,7 @@ const Staff = () => {
                                             <Check
                                                 className={cn(
                                                 "mr-2 h-4 w-4",
-                                                value === department.departmentCode ? "opacity-100" : "opacity-0"
+                                                field.value === department.departmentCode ? "opacity-100" : "opacity-0"
                                                 )}
                                             />
                                             {department.departmentCode.toUpperCase()}
@@ -218,7 +218,7 @@ const Staff = () => {
                         </FormItem>
                     )}/>
                     
-                    <Button type='submit' variant={'auth'} className='bg-tone7  w-fit rounded-md mt-6 py-5   z-40 text-white text-xl' >Add</Button>
+                    <Button type='submit' variant={'auth'} className='bg-tone6  w-fit rounded-md mt-6 py-5   z-40 text-white text-xl' >Add</Button>
                     
 
     

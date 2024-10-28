@@ -21,7 +21,7 @@ const Nav = ({user}:{user:any}) => {
     
   return (
     
-    <div className='flex px-6  w-[1050px] justify-between items-center '>
+    <div className='flex px-6   justify-end items-center '>
         {/* <div className='flex gap-1 '>
         <div className='flex flex-col items-center '>
             <span className='font-bold capitalize'>{user?.name}</span>
@@ -31,17 +31,17 @@ const Nav = ({user}:{user:any}) => {
                 <DropDown/>
             </div>
         </div> */}
-        <div className='flex gap-2 items-center'>
+        <div className='flex gap-2 px-4 items-center'>
             <UserImage user={user} />
-            <span className=' capitalize'>welcome, {user?.name}</span>
+            <span className=' capitalize'>{user?.name}</span>
         </div>
 
-        <div className='flex gap-4'>
+        <div className='flex gap-2'>
             <div className='text-white text-xl w-fit relative after:border-white after:border after:absolute after:right-0.5 after:rounded-full after:bg-[#FF6A55] after:z-20 -z-10 after:h-3 after:w-3 after:-top-0.5 '>
-                <BiMessageAltDetail size={30} className='text-white z-10 relative '/>
+                <BiMessageAltDetail size={25} className='text-white z-10 relative '/>
             </div>
             <div className='text-white text-xl w-fit relative after:border-white after:border after:absolute after:right-0.5 after:rounded-full after:bg-[#FF6A55] after:z-20 -z-10 after:h-3 after:w-3 after:-top-0.5 '>
-                <MdOutlineNotifications  size={30} className='text-white z-10 relative text-xl'/>
+                <MdOutlineNotifications  size={25} className='text-white z-10 relative text-xl'/>
             </div>
         </div>
         

@@ -138,6 +138,11 @@ export const getStaffs = async()=>{
     })
     return staffs
 }
+export const getAllCourses = async()=>{
+    const courses = await db.courses.findMany({
+    })
+    return courses
+}
 export const getStudents = async()=>{
     const students = await db.students.findMany({
         include:{
@@ -170,3 +175,5 @@ export const getAssignedStaffs = async(semesterCode:string)=>{
     })
     return courses
 }
+
+

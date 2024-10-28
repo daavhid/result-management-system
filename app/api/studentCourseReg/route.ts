@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req:NextRequest){
     const {matric_number,semesterId,departmentCourses} = await req.json()
+    console.log(departmentCourses)
     try {
         for(let id of departmentCourses){
 
@@ -31,72 +32,59 @@ export async function POST(req:NextRequest){
 
             // })
             // console.log(list,'this is the list i te ')
-            let passed = false
-            for(let existingCourseReg of existingStudentCourseReg){
-                console.log(existingCourseReg,'this is the reg')
-                if(existingCourseReg){
-                    console.log('course exists')
-                    const existingCourseResult = await db.results.findUnique({
-                        where:{courseRegId:existingCourseReg?.id}
-                    })
-                    if(existingCourseResult){
-                        if(existingCourseResult.isPassed ){
-                            passed = true
-                        }else{passed = false}
-                            // const newStudentCourseReg = await db.studentCourseReg.create({
-                            //     data:{
-                            //         matric_number,
-                            //         semesterId,
-                            //         departmentCourseId:id
-                            //     }
-                            // })
-                            // return NextResponse.json({message:'course registered suessfully'},{status:201})
+            if(existingStudentCourseReg){
+
+                let passed = false
+                for(let existingCourseReg of existingStudentCourseReg){
+                    console.log(existingCourseReg,'this is the reg')
+                    if(existingCourseReg){
+                        console.log('course exists')
+                        const existingCourseResult = await db.results.findUnique({
+                            where:{courseRegId:existingCourseReg?.id}
+                        })
+                        if(existingCourseResult){
+                            if(existingCourseResult.isPassed ){
+                                passed = true
+                            }else{passed = false}
+                                // const newStudentCourseReg = await db.studentCourseReg.create({
+                                //     data:{
+                                //         matric_number,
+                                //         semesterId,
+                                //         departmentCourseId:id
+                                //     }
+                                // })
+                                // return NextResponse.json({message:'course registered suessfully'},{status:201})
+                        }
                     }
                 }
-            }
-            if(passed){
-                return NextResponse.json({error:"student course already registered"},{status:403})
-            }else{
-                if(semesterId === existingStudentCourseReg[existingStudentCourseReg.length-1]?.semesterId){
-                        return NextResponse.json({error:'cannot register for the same course in a single semester'},{status:403})
-                    }
-                await db.studentCourseReg.create({
-                        data:{
-                            matric_number,
-                            semesterId,
-                            departmentCourseId:id
+                if(passed){
+                    return NextResponse.json({error:"student course already registered"},{status:403})
+                }else{
+                    if(semesterId === existingStudentCourseReg[existingStudentCourseReg.length-1]?.semesterId){
+                            return NextResponse.json({error:'cannot register for the same course in a single semester'},{status:403})
                         }
-                    })
-                    // return NextResponse.json({message:'course registered suessfully'},{status:201})
-
+                    await db.studentCourseReg.create({
+                            data:{
+                                matric_number,
+                                semesterId,
+                                departmentCourseId:id
+                            }
+                        })
+                        // return NextResponse.json({message:'course registered suessfully'},{status:201})
+    
+                }
+            }else{
+                await db.studentCourseReg.create({
+                    data:{
+                        matric_number,
+                        semesterId,
+                        departmentCourseId:id
+                    }
+                })
             }
-                // if(semesterId === existingStudentCourseReg.semesterId){
-                //     return NextResponse.json({error:'cannot register for the same course in a single semester'},{status:404})
-                // }
-                // 
-                //         // await db.results.update({
-                //         //     where:{
-                //         //         id:existingCourseResult.id,
-                //         //     },data:{
-                //         //         isRetake:0
-                //         //     }
-                //         // })
-                //         return NextResponse.json({newStudentCourseReg},{status:201})
-        
-                //     }else{
-                //         return NextResponse.json({error:"course has been registered and passed"})
-                //     }
-        
-                // }
+              
                
             }
-            // const newStudentCourseReg = await db.studentCourseReg.create({
-            //     data:{
-            //         matric_number,
-            //         semesterId,
-            //         departmentCourseId:id
-            //     }
-            // })
             return NextResponse.json({message:'course registered suessfully'},{status:201})
         }
         

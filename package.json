@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "fast": "next dev --turbo",
-    "build": "next build",
-    "start": "next start",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "ProdStart": "NODE_ENV=production next start",
     "lint": "next lint"
   },
@@ -47,6 +47,7 @@
     "tailwind-merge": "^2.4.0",
     "tailwindcss-animate": "^1.0.7",
     "ts-node": "^10.9.2",
+    "tw-elements": "^2.0.0",
     "uuid": "^10.0.0",
     "zod": "^3.23.8"
   },

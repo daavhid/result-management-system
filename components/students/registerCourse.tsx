@@ -6,7 +6,7 @@ import React, { useEffect, useState,useRef } from 'react'
 import TableElement from '../shadComponents/TableElement'
 import axios from 'axios'
 import { Button } from '../ui/button'
-import { getStudent, registerCourses } from '@/actions/student'
+import { getRegisteredCourse, getStudent, registerCourses } from '@/actions/student'
 import { getSemester } from '@/actions/general'
 
 import {
@@ -38,11 +38,20 @@ const RegisterCourse = ({user}:{user:any}) => {
                 setSemester(semesters)
             }
             if(user){
-
-                const data = await registerCourses(user?.email,semesterCode)
-                const student = await getStudent(user?.email)
-                setCourses(data)
-                setStudent(student)
+                const studentData = await getStudent(user?.email)
+                setStudent(studentData)
+                if(semesterCode){
+                    const data2 = await getRegisteredCourse(student?.matric_number,semesterCode)
+                    const data = await registerCourses(student?.matric_number,semesterCode)
+                    if(data2.length>=1){
+                        console.log('i am here o',data2)
+                        setCourses(data2)
+                    }else{
+                        console.log(' this place is scary like',data)
+                        setCourses(data)
+                    }
+                }
+                // setCourses([])
             }
             // const data = await axios.get(`/api/students?email=${user?.email}`)
             // setStudent(data.data.student)
@@ -66,13 +75,13 @@ const RegisterCourse = ({user}:{user:any}) => {
     <div>
         <Select onValueChange={(e)=>setSemesterCode(e)}>
                                        
-            <SelectTrigger className='mr-20 w-52 ring-0 border-t-0 border-x-0 border-b-2 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-gray-300 ml-auto'> 
+            <SelectTrigger className='mr-20 w-52 ring-0 border-t-0 border-x-0 border-b border-b-tone6 outline-none focus-visible:ring-0 focus-visible:ring-offset-0  ml-auto'> 
                 <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select semester" />
             </SelectTrigger>
         
             <DropDown properties={semester}  />
         </Select>
-        {<TableElement datas={courses} student={student} semesterId={semesterCode}/>}
+        {<TableElement datas={courses} setDatas={setCourses} student={student} semesterId={semesterCode}/>}
         {/* <Button onClick={handlePrint}>print</Button> */}
         
     </div>

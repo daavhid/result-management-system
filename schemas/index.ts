@@ -57,7 +57,6 @@ export const departmentCourseSchema = z.object({
     }),
     
     credit:z.string().min(1),
-    staffId:z.number()
 })
 export const facultySchema = z.object({
     code: z.string().min(1,{
@@ -116,7 +115,6 @@ export const studentSchema = z.object({
     matric_number:z.string().min(3,{
         message:'this field is required '
     }),
-    level:z.string().min(1),
     email:z.string().min(3,{
         message:"email is required"
     }).email('invalid email address'),

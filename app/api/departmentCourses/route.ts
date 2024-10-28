@@ -31,7 +31,7 @@ export async function POST(req:NextRequest,){
         })
         console.log()
         if(existingdeptCourse) {
-            return NextResponse.json({error: "departmental course already exists"},{status:405})
+            return NextResponse.json({error: "course already assigned"},{status:405})
         }
         if(!existingCourse){
             return NextResponse.json({error: "course does not exist"},{status:405})

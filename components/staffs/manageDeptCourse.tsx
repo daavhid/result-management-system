@@ -23,6 +23,11 @@ import { cn } from '@/lib/utils'
 import { getAssignedStaffs, getSemester, getStaffs, getStudents } from '@/actions/general'
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Button } from '../ui/button'
+import { Popover, PopoverTrigger } from '../ui/popover'
+import { PopoverContent } from '@radix-ui/react-popover'
+import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
+import DialogBox from '../shadComponents/DialogBox'
 
 
 const ManageAssignedStaff = () => {
@@ -45,18 +50,18 @@ const ManageAssignedStaff = () => {
         fetch()
     },[semId])
   return (
-    <div className='border border-tone6 m-8 mt-0  bg-white rounded-lg overflow-hidden'>
-        <div className='flex justify-between border-b  px-8 py-4'>
+    <div className='border-2 border-tone6 m-8 mt-0  bg-white rounded-lg overflow-hidden'>
+        <div className='flex justify-between border-b  px-4 py-2'>
 
-            <p className='text-xl text-gray-600 font-semibold'>Students</p>
+            {/* <p className='text-xl text-gray-600 font-semibold'>Students</p> */}
             <Select onValueChange={(e)=>{
                 setSemId(e)
             }} >                
-                <SelectTrigger className='w-[13rem]'>
+                <SelectTrigger className='w-[13rem] border-tone6 border'>
                     <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select semester" />
                 </SelectTrigger>
                 
-                <SelectContent >
+                <SelectContent onCloseAutoFocus={(e)=>e.preventDefault()}>
                     {semester?.map((sem,index) => (
                         <div key={index}>
                             <SelectItem   value={sem.semesterCode}>{sem.semesterCode.replace('-',' ')}</SelectItem>
@@ -66,7 +71,7 @@ const ManageAssignedStaff = () => {
                 </SelectContent>
             </Select>
         </div>
-        <ScrollArea className='h-[22rem]  my-4 border w-[95%] mx-auto whitespace-nowrap overflow-hidden' >
+        <ScrollArea className='h-[20rem]   border w-full mx-auto whitespace-nowrap overflow-hidden' >
             <Table className=' mx-auto relative '>
                 <TableHeader >
                     <TableRow className='text-center'>
@@ -92,7 +97,18 @@ const ManageAssignedStaff = () => {
                             <TableCell className=' font-medium'>{data?.staffs?.email}</TableCell>
                             <TableCell className='uppercase font-medium'>{data?.departmentCode}</TableCell>
                             <TableCell className='uppercase font-medium'>
-                                <Button className='bg-tone5 hover:bg-tone5 uppercase'>manage</Button>
+                            <Popover>
+                                    <PopoverTrigger asChild>
+                                        {/* <Button variant="outline">Open popover</Button> */}
+                                        <Button   className='h-0 bg-amber-50 border-tone6 border text-black p-5 px-5 text-sm uppercase flex gap-1'><span className='text-xs'>Edit</span><ChevronDown size={16} className='text-xs text-tone6'/></Button>
+                                    </PopoverTrigger>
+                                    <PopoverContent side='left' className='w-fit shadow-md'>
+                                        <div className='bg-white relative z-40 space-y-2 rounded-md flex flex-col'>
+                                            <DialogBox  text='delete'/>
+                                            {/* <DialogBox  text='view'/> */}
+                                        </div>
+                                    </PopoverContent>
+                                </Popover>
                             </TableCell>
                             {/* <TableCell className='capitalize'>{data?.exam}</TableCell> */}
                         
@@ -105,7 +121,7 @@ const ManageAssignedStaff = () => {
                     </TableRow> */}
                 </TableBody>
             </Table>
-            <ScrollBar orientation='horizontal'/>
+            <ScrollBar orientation='horizontal' className='relative z-20'/>
         </ScrollArea>
     </div>
   )

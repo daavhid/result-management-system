@@ -17,7 +17,7 @@ export const result = async(courseCode:string,semesterCode:string)=>{
             courseCode:courseCode
         }
     })
-    const results = await db.results.updateMany({
+    await db.results.updateMany({
         where:{
             AND:[
                 {
@@ -46,11 +46,6 @@ export const result = async(courseCode:string,semesterCode:string)=>{
             resultsAvailable:1
         }
     })
-    
-    if(!results){
-        return {error:'An error occured'}
-    }
-
     return {message:'Sent successfully'}
 
 }
@@ -117,18 +112,37 @@ export const fetchResult = async(courseCode:string,semId:number|undefined)=>{
 }
 
 export const sendResultToStudents = async(semesterId:number)=>{
-    await db.results.updateMany({
+    const results = await db.results.findFirst({
         where:{
-            studentCourseReg:{
-                semesterId
-            }
-        },
-        data:{
-            isPushed:1
+            AND:[
+                {
+
+                    isPushed:0
+                },
+                {
+                    studentCourseReg:{
+                        semesterId
+                    }
+                }
+            ]
         }
     })
+    if(results){
+        await db.results.updateMany({
+            where:{
+                studentCourseReg:{
+                    semesterId
+                }
+            },
+            data:{
+                isPushed:1,
+                pending:0
+            }
+        })
+        return {message:'successfully sent to students'}
+    }
+    return {error:'Already sent to students'}
     
-    return {message:'successfully sent to students'}
 }
 
 export const semesterGpa = async(semesterCode:string)=>{
@@ -154,19 +168,37 @@ export const semesterGpa = async(semesterCode:string)=>{
             totalCredit = i._sum.credit!!
         }
     }
-    const semId = await getSem(semesterCode)
+    const sem = await getSem(semesterCode)
 
     for(let student of students){
         let totalGradePoint = 0
         for (let result of student.studentCourseReg){
-            totalGradePoint+= result.results?.gradePoint!!
+            if(result.semesterId===sem.id){
+                // totalCredit = i._sum.credit!!
+                totalGradePoint+= result.results?.gradePoint!!
+            }
         }
+        const existStudentGpa = await db.gpas.findFirst({
+            where:{
+                AND:[
+                    {
+                        matric_number:student?.matric_number
+                    },{
+                        semesterId:sem.id
+                    }
+                ]
+            }
+        })
+        if(existStudentGpa){
+            console.log('this is true for the student')
+            continue
+        }   
         const GPA = await db.gpas.create({
             data:{
                 matric_number:student.matric_number,
                 totalUnit:totalCredit,
                 totalGradePoint:totalGradePoint,
-                semesterId:semId?.id,
+                semesterId:sem?.id,
             }
         })
         console.log("this i the gpa", GPA)

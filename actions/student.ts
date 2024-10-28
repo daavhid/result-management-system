@@ -1,9 +1,10 @@
 'use server'
 import { db } from "@/lib/db"
+import { promises } from "fs"
 
-export const registerCourses = async(email:string,semesterCode:string)=>{
+export const registerCourses = async(matric_number:string,semesterCode:string)=>{
     const student = await db.students.findUnique({
-        where:{email}
+        where:{matric_number}
     })
 
     const departmentCourse = await db.departmentcourses.findMany({
@@ -28,10 +29,70 @@ export const registerCourses = async(email:string,semesterCode:string)=>{
             semesterCode:true
         }
     })
-    if(!departmentCourse){
+    const departmentCourseMap = departmentCourse.map(async course => {
+        const title = await getCourseByCode(course?.courseCode)
+        return (
+            {
+                id:course.id,
+                courseCode:course.courseCode,
+                title:title.title,
+                credit:course.credit,
+                
+            }
+        )
+    })
+    const data = await Promise.all(departmentCourseMap)
+    if(!data){
         return []
     }
-    return departmentCourse
+    return data
+}
+export const getRegisteredCourse = async(matric_number:string,semesterCode:string)=>{
+    const registeredCourses = await db.studentCourseReg.findMany({
+        where:{
+            AND:[
+                {
+                    matric_number:matric_number
+                    
+                },
+                {
+                    semesters:{
+                        semesterCode
+                    }
+                }
+            ]
+        }
+    })
+    const registeredCourseMap = registeredCourses.map(async data=>{
+        const deptCourse = await db.departmentcourses.findFirst({
+            where:{id:data.departmentCourseId}
+        })
+        const title = await getCourseByCode(deptCourse?.courseCode)
+        return(
+            {
+                id:deptCourse?.id,
+                courseCode:deptCourse?.courseCode,
+                title:title?.title,
+                credit:deptCourse?.credit,
+            }
+        )
+    })
+    const data = await Promise.all(registeredCourseMap).then()
+    console.log(data,'this is the map of th register ci8r')
+    if(!data){
+        return []
+    }
+    return data
+}
+
+const getCourseByCode = async(code:string)=>{
+    const course = await db.courses.findFirst({
+        where:{courseCode:code}
+    })
+    if(!course){
+        return null
+    }
+    return course
 }
 
 
@@ -40,6 +101,7 @@ export const fetchResult = async(email:string,semesterId:number)=>{
     const student = await db.students.findUnique({
         where:{email}
     })
+    console.log(student,'this is n the school')
     const results = await db.results.findMany({
         where:{
             AND:[
@@ -50,6 +112,10 @@ export const fetchResult = async(email:string,semesterId:number)=>{
                 {
                     studentCourseReg:{
                         matric_number:student?.matric_number,
+                        
+                    }
+                },{
+                    studentCourseReg:{
                         semesterId:semesterId
                     }
                 }
@@ -68,6 +134,7 @@ export const fetchResult = async(email:string,semesterId:number)=>{
             }
         }
     })
+    console.log(results,'this is in the stydent')
 
     return results
 }

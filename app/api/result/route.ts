@@ -75,7 +75,7 @@ export async function POST(req:NextRequest){
     }
     } catch (error) {
         console.log(error)
-        return new NextResponse('internal server error',{status:500})
+        return NextResponse.json({error:'cannot perform action'},{status:500})
     }
 
 }
@@ -86,6 +86,5 @@ export async function GET(req:NextRequest){
         return NextResponse.json({results},{status:200})
         
     } catch (error) {
-        return new NextResponse('internal server error',{status:500})
-    }
+        return NextResponse.json({error:'an error occured'},{status:500})    }
 }

@@ -57,6 +57,7 @@ const Result = ({user}:{user:any})=>{
     const [refetch,setRefetch] = useState(false)
     const [semesterCode,setSemesterCode] = useState('')
     const [semester,setSemester] = useState<any[]>([])
+    const [open, setOpen] = useState(false)
     useEffect(()=>{
         const fetch = async()=>{
             const semesters = await getSemester()
@@ -90,9 +91,6 @@ const Result = ({user}:{user:any})=>{
             console.log(resultData,'this is from the client')
             if(resultData.message){
                 toast.success(`${resultData?.message}`)
-            }
-            if(resultData.error){
-                toast.success(`${resultData?.error}`)
             }
         } catch (error) {
             console.log(error)
@@ -131,12 +129,30 @@ const Result = ({user}:{user:any})=>{
     
     return(
         <div className=' grid grid-cols-3 space-x-6'>
-            <div className='border relative bg-white h-[380px]  col-span-2 rounded-xl shadow-2xl'> 
+            <div className='border-2 border-tone6 relative bg-white h-[380px]  col-span-2 rounded-xl shadow-xl'> 
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} 
         
                     className=' bg-white  p-4 flex flex-col mt-16 gap-2 rounded-lg' >
-                        <div className='grid grid-cols-2 space-x-4  '>
+                        <div className='grid grid-cols-3 space-x-4  '>
+                        <FormField
+                            control={form.control}
+                            name='semesterCode'
+                            defaultValue=''
+                            render={({field})=>(
+                                <FormItem>
+                                    {/* <FormLabel>Semester</FormLabel> */}
+                                    <Select onValueChange={field.onChange} onOpenChange={()=>{setSemesterCode(field.value)}} value={field.value}  defaultValue={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger className='ring-0 border border-tone6 border-t-0 border-x-0 border-b outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-tone6'> 
+                                                <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select semester" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <DropDown properties={semester}  />
+                                    </Select>
+                                    <FormMessage/>
+                                </FormItem>
+                            )}/>
                             <FormField
                             control={form.control}
                             name='courseCode'
@@ -145,7 +161,7 @@ const Result = ({user}:{user:any})=>{
                                 <FormItem>
                                     {/* <FormLabel>Courses</FormLabel> */}
                                     <Select onValueChange={field.onChange} onOpenChange={()=>{setCourse(field.value)}} value={field.value}>
-                                        <SelectTrigger className=' ring-0 border-t-0 border-x-0 border-b-2 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-gray-300 '>
+                                        <SelectTrigger className=' ring-0 border border-tone6 border-t-0 border-x-0 border-b border-b-tone6 outline-none focus-visible:ring-0 focus-visible:ring-offset-0  '>
                                             <SelectValue className='' onClick={(e)=>{console.log(e)}} placeholder="select course" />
                                         </SelectTrigger>
                                         <SelectContent className='' onCloseAutoFocus={(e)=>e.preventDefault()}>
@@ -158,43 +174,20 @@ const Result = ({user}:{user:any})=>{
                                     <FormMessage/>
                                 </FormItem>
                             )}/>
-                        
-                        
-                            <FormField
-                            control={form.control}
-                            name='semesterCode'
-                            defaultValue=''
-                            render={({field})=>(
-                                <FormItem>
-                                    {/* <FormLabel>Semester</FormLabel> */}
-                                    <Select onValueChange={field.onChange} onOpenChange={()=>{setSemesterCode(field.value)}} value={field.value}  defaultValue={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger className='ring-0 border-t-0 border-x-0 border-b-2 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-gray-300'> 
-                                                <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select semester" />
-                                            </SelectTrigger>
-                                        </FormControl>
-                                        <DropDown properties={semester}  />
-                                    </Select>
-                                    <FormMessage/>
-                                </FormItem>
-                            )}/>
-                        </div>
-                        <div className='flex space-x-4 items-center mt-10'>
-
                             <FormField
                             control={form.control}
                             name='matric_number'
                             render={({field})=>(
                                 <FormItem>
                                     {/* <FormLabel>fetch student</FormLabel> */}
-                                    <Popover >
+                                    <Popover open={open} onOpenChange={setOpen}>
                                         <PopoverTrigger asChild>
                                             <FormControl className=''>
                                                 <Button
                                                 variant="outline"
                                                 role="combobox"
                                                 aria-expanded={true}
-                                                className="  border-t-0 border-x-0 w-40 text-left"
+                                                className="  border border-tone6 w-full text-left"
                                                 >
                                                 {field.value
                                                     ? students.find((student) => student?.matric_number === field.value)?.matric_number.toUpperCase()
@@ -203,7 +196,7 @@ const Result = ({user}:{user:any})=>{
                                                 </Button>
                                             </FormControl>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-40 p-0">
+                                        <PopoverContent className="w-full border border-tone6 p-0">
                                             <Command>
                                             <CommandInput placeholder="Search Students..." />
                                             <CommandList>
@@ -217,6 +210,7 @@ const Result = ({user}:{user:any})=>{
                                                         form.setValue('matric_number', student?.matric_number);
                                                         setCourseId(student?.departmentCourseId)
                                                         setCourseRegId(student?.id)
+                                                        setOpen(false)
                                                     
                                                     }}
                                                     >
@@ -237,6 +231,9 @@ const Result = ({user}:{user:any})=>{
                                     <FormMessage/>
                                 </FormItem>
                             )}/>
+                        </div>
+                        <div className='flex space-x-4 items-center mt-10'>
+
                             <FormField
                             control={form.control}
                             name='ca'
@@ -244,7 +241,7 @@ const Result = ({user}:{user:any})=>{
                             render={({field})=>(
                                 <FormItem>
                                     <FormControl >
-                                        <Input  className=' w-36 ring-0 border-t-0 border-x-0 border-b-2 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-gray-300 ' placeholder='Enter C.A Score' type='number'  {...field} onKeyDownCapture={(e) =>["e", "E", "+", "-"].includes(e.key) && e.preventDefault()} min={0} max={40} pattern='\d{2}' />
+                                        <Input  className=' w-36 ring-0 border-t-0 border-x-0 border-b outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-tone6  ' placeholder='Enter C.A Score' type='number'  {...field} onKeyDownCapture={(e) =>["e", "E", "+", "-"].includes(e.key) && e.preventDefault()} min={0} max={40} pattern='\d{2}' />
                                     </FormControl>
                                     <FormMessage/>
                                 </FormItem>
@@ -257,18 +254,19 @@ const Result = ({user}:{user:any})=>{
                                 <FormItem>
                                     {/* <FormLabel>Exam</FormLabel> */}
                                     <FormControl >
-                                        <Input  className=' w-36 ring-0 border-t-0 border-x-0 border-b-2 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-gray-300 ' placeholder='Enter Exam Score' type='number'  {...field} onKeyDownCapture={(e) =>["e", "E", "+", "-"].includes(e.key) && e.preventDefault()} min={0} max={60} pattern='\d{2}' />
+                                        <Input  className=' w-36 ring-0 border-t-0 border-x-0 border-b outline-none focus-visible:ring-0 focus-visible:ring-offset-0 border-b-tone6  ' placeholder='Enter Exam Score' type='number'  {...field} onKeyDownCapture={(e) =>["e", "E", "+", "-"].includes(e.key) && e.preventDefault()} min={0} max={60} pattern='\d{2}' />
                                     </FormControl>
                                     <FormMessage/>
                                 </FormItem>
                             )}/>
-                            <Button type='submit' variant={'ghost'} className=' w-fit rounded-md    bg-green-600 z-40 text-white ' >Add Result</Button>
+                            <Button type='submit' variant={'ghost'} className=' w-fit rounded-md border border-tone6   bg-tone6 z-40 text-white ' >Add Result</Button>
+                            <Button type='submit' variant={'ghost'} onClick={()=>{
+                sendResult()
+            }} className='   rounded-md    bg-purple-600 border border-tone6 z-40 text-white '>Send Result</Button>
                         </div>
                     </form>
             </Form>
-            <Button type='submit' variant={'ghost'} onClick={()=>{
-                sendResult()
-            }} className='   rounded-md    bg-purple-600 z-40 text-white absolute bottom-4 left-4'>Send Result</Button>
+            
                 
             </div>
         <ViewResult  course={course} refresh={refetch}/>

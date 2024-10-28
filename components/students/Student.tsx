@@ -30,6 +30,7 @@ import { departmentProp } from '@/lib/props'
 import { Check, ChevronsUpDown } from 'lucide-react'
 
 const Student = () => {
+    // const [open, setOpen] = React.useState(false)
     const [departments,setDepartments] = useState<departmentProp[]>([])
     const [value, setValue] = useState("")
     const [open, setOpen] = useState(false)
@@ -63,7 +64,7 @@ const Student = () => {
             departmentCode:values.departmentCode.toLowerCase(),
             matric_number:values.matric_number.toLowerCase(),
             email:values.email,
-            level:Number(values.level),
+            // level:Number(values.level),
             password:values.password
 
         }
@@ -79,12 +80,15 @@ const Student = () => {
         console.log(error)
         toast.error(`${error?.response?.data?.error}`)
         
+       }finally{
+        form.reset()
+        router.refresh()
        }
     }
 
   return (
     <div className=' border border-tone6 rounded-md m-8 bg-white mt-0'>
-        <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Add Student </p>
+        {/* <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Add Student </p> */}
         <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} 
     
@@ -96,7 +100,7 @@ const Student = () => {
                         <FormItem>
                             <FormLabel>First Name</FormLabel>
                             <FormControl >
-                                <Input className='w-full bg-[#D9D9D9]/10  ring-tone7 border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 '  placeholder='Enter First Name'  {...field}  />
+                                <Input className='w-full bg-[#D9D9D9]/10  ring-tone6 border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 '  placeholder='Enter First Name'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -109,7 +113,7 @@ const Student = () => {
                         <FormItem>
                             <FormLabel>Last Name</FormLabel>
                             <FormControl >
-                                <Input className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone7 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter Last Name'  {...field}  />
+                                <Input className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone6 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter Last Name'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -122,7 +126,7 @@ const Student = () => {
                         <FormItem>
                             <FormLabel>Email Address</FormLabel>
                             <FormControl >
-                                <Input  className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone7 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' type='email' placeholder='Enter Email'  {...field}  />
+                                <Input  className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone6 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' type='email' placeholder='Enter Email'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
@@ -135,37 +139,26 @@ const Student = () => {
                         <FormItem>
                             <FormLabel>Matric Number</FormLabel>
                             <FormControl >
-                                <Input  className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone7 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter Matric Number'  {...field}  />
+                                <Input  className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone6 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter Matric Number'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
                     )}/>
-                    <FormField
-                    control={form.control}
-                    name='level'
-                    render={({field})=>(
-                        <FormItem>
-                            <FormLabel>Level</FormLabel>
-                            <FormControl >
-                                <Input  className='w-full border-none bg-[#D9D9D9]/10 ring-1 ring-tone7 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' type='number'  placeholder='Enter Level'  {...field}  />
-                            </FormControl>
-                            <FormMessage/>
-                        </FormItem>
-                    )}/>
+                    
                     <FormField
                     control={form.control}
                     name='departmentCode'
                     render={({field})=>(
                         <FormItem>
                             <FormLabel className='block my-1'>Department</FormLabel>
-                            <Popover>
+                            <Popover open={open} onOpenChange={setOpen}>
                                 <PopoverTrigger asChild>
                                     <FormControl>
                                         <Button
                                         variant="outline"
                                         role="combobox"
                                         aria-expanded={open}
-                                        className="w-[200px] bg-[#D9D9D9]/10 ring-1 ring-tone7 justify-between"
+                                        className="w-[200px] bg-[#D9D9D9]/10 ring-1 ring-tone6 justify-between"
                                         >
                                         {field.value
                                             ? departments.find((department) => department.departmentCode === field.value)?.departmentCode.toUpperCase()

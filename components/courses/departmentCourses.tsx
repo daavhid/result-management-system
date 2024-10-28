@@ -52,7 +52,7 @@ interface Istaff{
 }
   
 
-const DepartmentCourses = ({user}:{user:any}) => {
+const DepartmentCourses = ({staffId}:{staffId:number}) => {
   
      const [department,setDepartment] = useState('csc')
      const [departments,setDepartments] = useState<departmentProp[]>([])
@@ -61,10 +61,10 @@ const DepartmentCourses = ({user}:{user:any}) => {
      const [staffs,setStaffs] = useState<any[]>([])
     useEffect(()=>{
         const fetch = async()=>{
-            if(user){
-                const data = await getStaff(user?.email)
-                setDepartment(data?.departments?.departmentCode!!)
-            }
+            // if(user){
+            //     const data = await getStaff(user?.email)
+            //     setDepartment(data?.departments?.departmentCode!!)
+            // }
             const semesters = await getSemester()
             if(semesters){
                 setSemester(semesters)
@@ -80,18 +80,16 @@ const DepartmentCourses = ({user}:{user:any}) => {
     
             // setDepartments(departmentsdata?.data?.departments)
             // setSemester(prev=>[{value:semester.data?.semester?.semesterCode}])
-            setStaffs(prev=>staffData?.map((staff:any)=>({name:`${staff?.title} ${staff?.firstName.charAt(0)} ${staff?.lastName}`,id:staff?.id})))
+            // setStaffs(prev=>staffData?.map((staff:any)=>({name:`${staff?.title} ${staff?.firstName.charAt(0)} ${staff?.lastName}`,id:staff?.id})))
             
         }
         fetch()
         
-    },[user,department])
-    console.log(staffs,'this is the staff')
-    console.log(courses,'this is the Course')
-    console.log(department,'this is the department')
+    },[staffId])
+    
     const form = useForm<z.infer<typeof departmentCourseSchema>>({
         defaultValues: {
-           departmentCode:'csc',
+           departmentCode:'csc'
 
         },
         resolver:zodResolver(departmentCourseSchema)
@@ -103,7 +101,7 @@ const DepartmentCourses = ({user}:{user:any}) => {
             departmentCode:values.departmentCode.toLowerCase(),
             courseCode:values.courseCode.toLowerCase(),
             semesterCode:values.semesterCode.toLowerCase(),
-            staffId:Number(values.staffId),
+            staffId,
             credit:Number(values.credit)
             
 
@@ -127,8 +125,8 @@ const DepartmentCourses = ({user}:{user:any}) => {
     }
 
   return (
-    <div className=' border m-8 bg-white rounded-xl '>
-         <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Assign Course To Staff </p>
+    <div className=' border bg-white rounded-xl '>
+         {/* <p className='px-8 py-4 border-b text-xl text-gray-600 font-semibold'>Assign Course To Staff </p> */}
         <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} 
     
@@ -139,11 +137,11 @@ const DepartmentCourses = ({user}:{user:any}) => {
                     defaultValue=''
                     render={({field})=>(
                         <FormItem>
-                            <FormLabel>Courses</FormLabel>
+                            <FormLabel>Course</FormLabel>
                             <Select onValueChange={field.onChange} value={field.value}   defaultValue={field.value}>
                                 <FormControl>
-                                    <SelectTrigger>
-                                        <SelectValue onClick={(e)=>{console.log(e)}} placeholder="---select course---" />
+                                    <SelectTrigger className='ring-1 ring-tone6'>
+                                        <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select course" />
                                     </SelectTrigger>
                                 </FormControl>
                                 <DropDown  properties={courses}  />
@@ -161,65 +159,12 @@ const DepartmentCourses = ({user}:{user:any}) => {
                         <FormItem>
                             <FormLabel>credit</FormLabel>
                             <FormControl >
-                                <Input  className='w-full border-none ring-1 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter credit' type='number'  {...field}  />
+                                <Input  className='w-full border-none ring-1 ring-tone6 outline-none focus-visible:ring-offset-3 focus-visible:ring-1 ' placeholder='Enter credit' type='number'  {...field}  />
                             </FormControl>
                             <FormMessage/>
                         </FormItem>
                     )}/>
-                    <FormField
-                    control={form.control}
-                    name='staffId'
-                    render={({field})=>(
-                        <FormItem>
-                            <FormLabel>Assign Staff</FormLabel>
-                            <Popover >
-                                <PopoverTrigger asChild>
-                                    <FormControl className='w-full'>
-                                        <Button
-                                        variant="outline"
-                                        role="combobox"
-                                        aria-expanded={true}
-                                        className="w-full justify-between"
-                                        >
-                                        {field.value
-                                            ? staffs.find((staff) => staff.id === field.value)?.name.toUpperCase()
-                                            : "Select staffs..."}
-                                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                                        </Button>
-                                    </FormControl>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-full p-0">
-                                    <Command>
-                                    <CommandInput placeholder="Search staffs..." />
-                                    <CommandList>
-                                        <CommandEmpty>No Staff found.</CommandEmpty>
-                                        <CommandGroup>
-                                        {staffs?.map((staff) => (
-                                            <CommandItem
-                                            key={staff.id}
-                                            value={staff.name}
-                                            onSelect={(currentValue) => {
-                                                form.setValue('staffId', staff.id);
-                                            
-                                            }}
-                                            >
-                                            <Check
-                                                className={cn(
-                                                "mr-2 h-4 w-4",
-                                                staff.id === field.value ? "opacity-100" : "opacity-0"
-                                                )}
-                                            />
-                                            {staff.name.toUpperCase()}
-                                            </CommandItem>
-                                        ))}
-                                        </CommandGroup>
-                                    </CommandList>
-                                    </Command>
-                                </PopoverContent>
-                                </Popover>
-                            <FormMessage/>
-                        </FormItem>
-                    )}/>
+                    
                     <FormField
                     control={form.control}
                     name='semesterCode'
@@ -229,8 +174,8 @@ const DepartmentCourses = ({user}:{user:any}) => {
                             <FormLabel>Semester</FormLabel>
                             <Select onValueChange={field.onChange} value={field.value}  defaultValue={field.value}>
                                 <FormControl>
-                                    <SelectTrigger>
-                                        <SelectValue onClick={(e)=>{console.log(e)}} placeholder="---select semester---" />
+                                    <SelectTrigger className='ring-1 ring-tone6'>
+                                        <SelectValue onClick={(e)=>{console.log(e)}} placeholder="select semester" />
                                     </SelectTrigger>
                                 </FormControl>
                                 <DropDown properties={semesters}  />
@@ -238,7 +183,7 @@ const DepartmentCourses = ({user}:{user:any}) => {
                             <FormMessage/>
                         </FormItem>
                     )}/>
-                    <Button type='submit' variant={'auth'} className=' w-fit rounded-md mt-6 py-5  bg-sky-600 z-40 text-white text-xl' >Add</Button>
+                    <Button type='submit' variant={'auth'} className=' w-fit rounded-md mt-6 py-5  bg-tone6 z-40 text-white text-xl' >Add</Button>
                 </form>
            </Form>
     </div>

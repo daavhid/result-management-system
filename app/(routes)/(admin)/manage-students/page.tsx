@@ -2,6 +2,7 @@
 
 
 import ManageStudents from '@/components/students/manageStudent'
+import { Button } from '@/components/ui/button'
 import { serverRole } from '@/lib/utils'
 import { redirect } from 'next/navigation'
 import React from 'react'
@@ -16,6 +17,7 @@ const page = async () => {
         <div className='m-8 mb-1 flex justify-end pt-10'>
            
         </div>
+        {/* <Button></Button> */}
         <ManageStudents/>
         
     </div>
